@@ -2,30 +2,21 @@ import type { Metadata } from 'next';
 import '../globals.css';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
-import { NextIntlClientProvider } from 'next-intl';
-import { getLocale, getMessages } from 'next-intl/server';
-import { notFound } from 'next/navigation';
+import { NextIntlClientProvider, useMessages } from 'next-intl';
 
 export const metadata: Metadata = {
   title: 'Piecety',
   description: 'Trouvez la bonne pièce, au bon moment en Algérie.',
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
-  params,
+  params: {locale},
 }: Readonly<{
   children: React.ReactNode;
   params: { locale: string };
 }>) {
-  const locale = await getLocale();
-
-  // Validate that the incoming `locale` parameter is valid
-  if (params.locale !== locale) {
-    notFound();
-  }
-  
-  const messages = await getMessages();
+  const messages = useMessages();
 
   return (
     <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
