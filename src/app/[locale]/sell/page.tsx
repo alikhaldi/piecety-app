@@ -33,7 +33,11 @@ import { getStorage, ref, uploadBytes, getDownloadURL } from "firebase/storage";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 import { db, auth } from "@/lib/firebase";
 import { useRouter } from "@/i18n";
+import { locales } from '@/i18n';
 
+export function generateStaticParams() {
+  return locales.map((locale) => ({ locale }));
+}
 
 export default function SellPage() {
   const t = useTranslations('Sell');

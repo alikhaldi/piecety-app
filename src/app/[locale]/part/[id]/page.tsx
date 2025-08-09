@@ -15,6 +15,17 @@ import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
+import { locales } from '@/i18n';
+
+export function generateStaticParams() {
+  const paths = [];
+  for (const locale of locales) {
+    for (const part of parts) {
+      paths.push({ locale, id: part.id });
+    }
+  }
+  return paths;
+}
 
 export default function PartDetailPage({ params }: { params: { id: string } }) {
   const t = useTranslations('PartDetail');
