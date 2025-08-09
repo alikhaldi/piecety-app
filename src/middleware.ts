@@ -9,6 +9,7 @@ export default createMiddleware({
 });
  
 export const config = {
+  // Match only internationalized pathnames
   matcher: [
     // Enable a redirect to a matching locale at the root
     '/',
@@ -19,6 +20,6 @@ export const config = {
 
     // Enable redirects that add a locale prefix
     // (e.g. `/pathnames` -> `/en/pathnames`)
-    '/((?!_next|api|.*\\..*).*)'
+    '/((?!_next|_vercel|.*\\..*).*)'
   ]
 };

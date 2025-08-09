@@ -20,6 +20,7 @@ export default async function RootLayout({
 }>) {
   const locale = await getLocale();
 
+  // Validate that the incoming `locale` parameter is valid
   if (params.locale !== locale) {
     notFound();
   }
