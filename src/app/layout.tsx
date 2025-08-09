@@ -3,8 +3,9 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'Piecety',
+  title: 'AutoConnect',
   description: 'Trouvez la bonne pièce, au bon moment en Algérie.',
+  manifest: '/manifest.json',
 };
 
 export default function RootLayout({
