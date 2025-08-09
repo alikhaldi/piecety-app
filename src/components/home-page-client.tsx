@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
-import { Link } from 'next-intl/navigation';
+import Link from 'next-intl/navigation';
 import { Search, Car, Wrench, CircleDollarSign, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
