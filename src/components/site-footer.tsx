@@ -1,4 +1,4 @@
-import Link from "next-intl/link";
+import { Link } from "next-intl";
 import { Wrench, Twitter, Facebook, Instagram } from "lucide-react";
 import { Input } from "./ui/input";
 import { Button } from "./ui/button";

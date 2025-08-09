@@ -1,7 +1,7 @@
 "use client";
 
 import { useLocale, useTranslations } from 'next-intl';
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next-intl/navigation";
 import { Globe } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -20,15 +20,9 @@ export function LanguageSwitcher() {
   const pathname = usePathname();
   const [isPending, startTransition] = useTransition();
 
-  const languages = [
-    { value: 'fr', label: t('french') },
-    { value: 'en', label: t('english') },
-    { value: 'ar', label: t('arabic') },
-  ];
-
   const handleLanguageChange = (newLocale: string) => {
     startTransition(() => {
-      router.replace(`/${newLocale}${pathname}`);
+      router.replace(pathname, {locale: newLocale});
     });
   };
 
@@ -52,3 +46,9 @@ export function LanguageSwitcher() {
     </DropdownMenu>
   );
 }
+
+const languages = [
+  { value: 'fr', label: 'Français' },
+  { value: 'en', label: 'English' },
+  { value: 'ar', label: 'العربية' },
+];
