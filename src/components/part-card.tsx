@@ -1,7 +1,7 @@
 "use client";
 
 import Image from 'next/image';
-import Link from "next-intl/link";
+import { Link } from "@/i18n";
 import type { Part } from '@/lib/types';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';

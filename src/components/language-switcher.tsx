@@ -1,7 +1,7 @@
 "use client";
 
 import { useLocale, useTranslations } from 'next-intl';
-import { usePathname, useRouter } from "next-intl/navigation";
+import { usePathname, useRouter } from '@/i18n';
 import { Globe } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {

@@ -4,12 +4,11 @@ import { locales, localePrefix, pathnames } from './src/i18n';
 export default createMiddleware({
   defaultLocale: 'fr',
   locales,
-  localePrefix,
   pathnames,
+  localePrefix,
 });
 
 export const config = {
-  // Match only internationalized pathnames
   matcher: [
     // Enable a redirect to a matching locale at the root
     '/',
@@ -19,7 +18,7 @@ export const config = {
     '/(ar|en|fr)/:path*',
 
     // Enable redirects that add a locale prefix
-    // (e.g. `/pathnames` -> `/en/pathnames`)
-    '/((?!_next|_vercel|.*\\..*).*)'
-  ]
+    // e.g. `/path` -> `/en/path`
+    '/((?!_next|_vercel|.*\\..*).*)',
+  ],
 };

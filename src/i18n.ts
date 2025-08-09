@@ -1,9 +1,14 @@
 import { getRequestConfig } from 'next-intl/server';
-import { notFound } from 'next/navigation';
-import type { Pathnames, LocalePrefix } from 'next-intl/routing';
+import {
+  createLocalizedPathnamesNavigation,
+  Pathnames,
+} from 'next-intl/navigation';
 
 export const locales = ['en', 'fr', 'ar'];
+export const localePrefix = 'always'; // Default
 
+// The `pathnames` object holds pairs of internal
+// and external paths, separated by locale.
 export const pathnames: Pathnames<typeof locales> = {
   '/': '/',
   '/sell': {
@@ -23,14 +28,15 @@ export const pathnames: Pathnames<typeof locales> = {
   }
 };
 
-export const localePrefix: LocalePrefix<typeof locales> = 'as-needed';
+export const { Link, redirect, usePathname, useRouter, getPathname } =
+  createLocalizedPathnamesNavigation({
+    locales,
+    localePrefix,
+    pathnames,
+  });
 
 export default getRequestConfig(async ({ locale }) => {
-  // Validate that the incoming `locale` parameter is valid
-  if (!locales.includes(locale as any)) notFound();
-
   return {
     messages: (await import(`../messages/${locale}.json`)).default,
-    locale,
   };
 });
