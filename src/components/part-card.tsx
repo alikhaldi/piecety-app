@@ -1,18 +1,20 @@
+"use client";
+
 import Image from 'next/image';
-import { Link } from 'next-intl';
+import { Link } from 'next-intl/navigation';
 import type { Part } from '@/lib/types';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Star } from 'lucide-react';
-import { getTranslations } from 'next-intl/server';
+import { useTranslations } from 'next-intl';
 
 interface PartCardProps {
   part: Part;
 }
 
-export async function PartCard({ part }: PartCardProps) {
-  const t = await getTranslations('PartCard');
+export function PartCard({ part }: PartCardProps) {
+  const t = useTranslations('PartCard');
 
   return (
     <Card className="flex flex-col overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300">

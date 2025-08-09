@@ -1,11 +1,13 @@
-import { Link } from "next-intl";
+"use client";
+
+import { Link } from "next-intl/navigation";
 import { Wrench, Twitter, Facebook, Instagram } from "lucide-react";
 import { Input } from "./ui/input";
 import { Button } from "./ui/button";
-import { getTranslations } from "next-intl/server";
+import { useTranslations } from "next-intl";
 
-export async function SiteFooter() {
-  const t = await getTranslations('SiteFooter');
+export function SiteFooter() {
+  const t = useTranslations('SiteFooter');
   
   return (
     <footer className="bg-secondary/70">
@@ -40,9 +42,9 @@ export async function SiteFooter() {
           <div>
             <p className="font-semibold tracking-wide text-foreground font-headline">{t('followUs')}</p>
             <ul className="mt-2 space-y-2">
-              <li><Link href="#" className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-2"><Facebook size={16} /> Facebook</Link></li>
-              <li><Link href="#" className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-2"><Twitter size={16} /> Twitter</Link></li>
-              <li><Link href="#" className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-2"><Instagram size={16} /> Instagram</Link></li>
+              <li><a href="#" className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-2"><Facebook size={16} /> Facebook</a></li>
+              <li><a href="#" className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-2"><Twitter size={16} /> Twitter</a></li>
+              <li><a href="#" className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-2"><Instagram size={16} /> Instagram</a></li>
             </ul>
           </div>
         </div>
