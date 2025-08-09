@@ -26,6 +26,12 @@ export function LanguageSwitcher() {
     });
   };
 
+  const languages = [
+    { value: 'fr', label: t('french') },
+    { value: 'en', label: t('english') },
+    { value: 'ar', label: t('arabic') },
+  ];
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -46,9 +52,3 @@ export function LanguageSwitcher() {
     </DropdownMenu>
   );
 }
-
-const languages = [
-  { value: 'fr', label: 'Français' },
-  { value: 'en', label: 'English' },
-  { value: 'ar', label: 'العربية' },
-];

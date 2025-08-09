@@ -11,7 +11,7 @@ export function SiteHeader() {
   const t = useTranslations('SiteHeader');
 
   const navLinks = [
-    { href: "/#", label: t('buyParts') },
+    { href: "/", label: t('buyParts') },
     { href: "/sell", label: t('sellParts') },
     { href: "/#about", label: t('about') },
     { href: "/#contact", label: t('contact') },
