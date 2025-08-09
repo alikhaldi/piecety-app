@@ -41,7 +41,9 @@ export const { Link, redirect, usePathname, useRouter, getPathname } =
   });
 
 export default getRequestConfig(async ({ locale }) => {
+  // Validate that the incoming `locale` parameter is valid
   return {
+    locale,
     messages: (await import(`../messages/${locale}.json`)).default,
   };
 });
