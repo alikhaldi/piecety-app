@@ -3,7 +3,6 @@ export interface Part {
   name: string;
   description: string;
   price: number;
-  imageUrl: string;
   category: string;
   make: string;
   model: string;
@@ -13,5 +12,10 @@ export interface Part {
     rating: number;
   };
   stock: number;
+  imageUrl: string;
+  imageUrls?: string[];
   dataAiHint: string;
+  condition: 'new' | 'used';
+  location: string;
+  createdAt: any;
 }

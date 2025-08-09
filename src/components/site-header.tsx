@@ -1,7 +1,7 @@
 "use client";
 
 import { Link } from "@/i18n";
-import { Menu, Wrench } from "lucide-react";
+import { Menu, Wrench, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { LanguageSwitcher } from "./language-switcher";
@@ -11,7 +11,7 @@ export function SiteHeader() {
   const t = useTranslations('SiteHeader');
 
   const navLinks = [
-    { href: "/", label: t('buyParts') },
+    { href: "/parts", label: t('buyParts') },
     { href: "/sell", label: t('sellParts') },
     { href: "/#about", label: t('about') },
     { href: "/#contact", label: t('contact') },

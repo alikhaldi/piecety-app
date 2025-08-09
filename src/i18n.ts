@@ -25,6 +25,11 @@ export const pathnames: Pathnames<typeof locales> = {
     en: '/part/[id]',
     fr: '/piece/[id]',
     ar: '/قطعة/[id]'
+  },
+  '/parts': {
+    en: '/parts',
+    fr: '/pieces',
+    ar: '/قطع'
   }
 };
 
