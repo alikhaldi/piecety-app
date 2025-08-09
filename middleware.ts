@@ -1,10 +1,24 @@
 import createMiddleware from 'next-intl/middleware';
- 
+import {locales, localePrefix} from './src/i18n';
+
 export default createMiddleware({
-  locales: ['en', 'fr', 'ar'],
-  defaultLocale: 'fr'
+  defaultLocale: 'fr',
+  locales,
+  localePrefix
 });
- 
+
 export const config = {
-  matcher: ['/', '/(en|fr|ar)/:path*']
+  // Match only internationalized pathnames
+  matcher: [
+    // Enable a redirect to a matching locale at the root
+    '/',
+
+    // Set a cookie to remember the previous locale for
+    // all requests that have a locale prefix
+    '/(ar|en|fr)/:path*',
+
+    // Enable redirects that add a locale prefix
+    // (e.g. `/pathnames` -> `/en/pathnames`)
+    '/((?!_next|_vercel|.*\\..*).*)'
+  ]
 };
