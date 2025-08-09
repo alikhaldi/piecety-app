@@ -1,7 +1,6 @@
-
 "use client";
 
-import Link from "next/link";
+import { Link } from "next-intl/navigation";
 import { Wrench, Twitter, Facebook, Instagram } from "lucide-react";
 import { Input } from "./ui/input";
 import { Button } from "./ui/button";

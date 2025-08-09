@@ -1,7 +1,6 @@
-
 "use client";
 
-import Link from "next/link";
+import { Link } from "next-intl/navigation";
 import { Menu, Wrench } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
