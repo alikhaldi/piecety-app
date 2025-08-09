@@ -29,12 +29,8 @@ export default async function RootLayout({
       </head>
       <body className="font-body antialiased min-h-screen bg-background flex flex-col">
         <NextIntlClientProvider messages={messages}>
-          <SiteHeader />
-          <main className="flex-1">{children}</main>
-          <SiteFooter />
-          <Toaster />
+          {children}
         </NextIntlClientProvider>
       </body>
     </html>
   );
-}
