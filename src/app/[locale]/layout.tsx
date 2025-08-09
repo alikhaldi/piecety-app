@@ -1,31 +1,38 @@
-import type { Metadata } from 'next';
-import '../globals.css';
-import { SiteHeader } from '@/components/site-header';
+import { notFound } from 'next/navigation';
+import { NextIntlClientProvider, useMessages } from 'next-intl';
+import { getRequestConfig } from 'next-intl/server';
 import { SiteFooter } from '@/components/site-footer';
-import { NextIntlClientProvider } from 'next-intl';
-import { getMessages } from 'next-intl/server';
+import { SiteHeader } from '@/components/site-header';
+import { locales } from '@/i18n';
 
-export const metadata: Metadata = {
-  title: 'Piecety',
-  description: 'Trouvez la bonne pièce, au bon moment en Algérie.',
-};
+// Can be imported from a shared config
+const localeConfig = getRequestConfig(async ({ locale }) => {
+  if (!locales.includes(locale as any)) notFound();
 
-export default async function RootLayout({
+  return {
+    messages: (await import(`../../../messages/${locale}.json`)).default,
+    locale,
+  };
+});
+
+export default function LocaleLayout({
   children,
-  params: {locale},
-}: Readonly<{
+  params: { locale },
+}: {
   children: React.ReactNode;
   params: { locale: string };
-}>) {
-  const messages = await getMessages();
+}) {
+  const messages = useMessages();
 
   return (
     <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
-      <body className="flex flex-col min-h-screen">
+      <body>
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <SiteHeader />
-          <main className="flex-1">{children}</main>
-          <SiteFooter />
+          <div className="flex flex-col min-h-screen">
+            <SiteHeader />
+            <main className="flex-1">{children}</main>
+            <SiteFooter />
+          </div>
         </NextIntlClientProvider>
       </body>
     </html>

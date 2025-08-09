@@ -1,10 +1,11 @@
 import createMiddleware from 'next-intl/middleware';
-import {locales, localePrefix} from './src/i18n';
+import { locales, localePrefix, pathnames } from './src/i18n';
 
 export default createMiddleware({
   defaultLocale: 'fr',
   locales,
-  localePrefix
+  localePrefix,
+  pathnames,
 });
 
 export const config = {

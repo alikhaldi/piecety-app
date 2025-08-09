@@ -12,8 +12,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-
   return (
+    // The lang and dir attributes are handled by the `[locale]/layout.tsx`
     <html>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -21,8 +21,8 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased min-h-screen bg-background flex flex-col">
-          {children}
-          <Toaster />
+        {children}
+        <Toaster />
       </body>
     </html>
   );
