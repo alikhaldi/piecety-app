@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
+import { useLocale } from 'next-intl';
+import { notFound } from 'next/navigation';
 
 export const metadata: Metadata = {
   title: 'Piecety',
@@ -9,11 +11,18 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-  params: { locale },
+  params,
 }: Readonly<{
   children: React.ReactNode;
   params: { locale: string };
 }>) {
+  const locale = useLocale();
+
+  // Show a 404 error if the user requests an unknown locale
+  if (params.locale !== locale) {
+    notFound();
+  }
+
   return (
     <html lang={locale}>
       <head>
