@@ -94,12 +94,12 @@ export function HomePageClient({ parts, categories }: HomePageClientProps) {
           <div className="flex justify-between items-center mb-8">
             <h2 className="text-3xl font-headline font-bold tracking-tight">{t('browseByCategory')}</h2>
             <Button variant="ghost" asChild>
-              <Link href="#">{t('seeAll')} <ChevronRight className="ml-2 rtl:mr-2 rtl:ml-0 h-4 w-4" /></Link>
+              <Link href="/parts">{t('seeAll')} <ChevronRight className="ml-2 rtl:mr-2 rtl:ml-0 h-4 w-4" /></Link>
             </Button>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
             {categories.map((category) => (
-              <Link href="#" key={category.name}>
+              <Link href={`/parts?category=${category.name}`} key={category.name}>
                 <Card className="group overflow-hidden text-center hover:border-accent transition-all duration-300 transform hover:-translate-y-1">
                   <CardContent className="p-4 flex flex-col items-center justify-center">
                     <Wrench className="h-10 w-10 text-muted-foreground group-hover:text-accent transition-colors" />

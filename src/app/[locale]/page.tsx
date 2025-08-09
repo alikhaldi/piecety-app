@@ -8,10 +8,8 @@ export function generateStaticParams() {
 }
 
 export default async function Home({ params: { locale } }: { params: { locale: string } }) {
-  const t = await getTranslations({ locale, namespace: 'Home' });
   const tCat = await getTranslations({ locale, namespace: 'Categories' });
-
-  // We can fetch server-side data here and pass it to the client component
+  
   const translatedCategories = categories.map(category => ({
     ...category,
     name: tCat(category.name as any),
