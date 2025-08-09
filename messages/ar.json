@@ -131,5 +131,25 @@
       "yearRequired": "يرجى تحديد سنة.",
       "categoryRequired": "يرجى تحديد فئة."
     }
+  },
+  "PartsBrowser": {
+    "filtersTitle": "الفلاتر",
+    "categoryLabel": "الفئة",
+    "categoryPlaceholder": "اختر الفئة",
+    "allCategories": "كل الفئات",
+    "makeLabel": "العلامة التجارية",
+    "makePlaceholder": "اختر العلامة التجارية",
+    "allMakes": "كل العلامات التجارية",
+    "priceLabel": "السعر حتى: {price}",
+    "priceAny": "أي سعر",
+    "conditionLabel": "الحالة",
+    "conditionAll": "الكل",
+    "conditionNew": "جديد",
+    "conditionUsed": "مستعمل",
+    "locationLabel": "الموقع",
+    "locationPlaceholder": "أدخل مدينة",
+    "resetButton": "إعادة تعيين الفلاتر",
+    "browseTitle": "تصفح جميع القطع",
+    "noResults": "لم يتم العثور على قطع تطابق معاييرك."
   }
 }

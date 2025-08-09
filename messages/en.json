@@ -131,5 +131,25 @@
       "yearRequired": "Please select a year.",
       "categoryRequired": "Please select a category."
     }
+  },
+  "PartsBrowser": {
+    "filtersTitle": "Filters",
+    "categoryLabel": "Category",
+    "categoryPlaceholder": "Select Category",
+    "allCategories": "All Categories",
+    "makeLabel": "Make",
+    "makePlaceholder": "Select Make",
+    "allMakes": "All Makes",
+    "priceLabel": "Price up to: {price}",
+    "priceAny": "Any",
+    "conditionLabel": "Condition",
+    "conditionAll": "All",
+    "conditionNew": "New",
+    "conditionUsed": "Used",
+    "locationLabel": "Location",
+    "locationPlaceholder": "Enter a city",
+    "resetButton": "Reset Filters",
+    "browseTitle": "Browse All Parts",
+    "noResults": "No parts found matching your criteria."
   }
 }

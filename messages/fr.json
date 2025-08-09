@@ -131,5 +131,25 @@
       "yearRequired": "Veuillez sélectionner une année.",
       "categoryRequired": "Veuillez sélectionner une catégorie."
     }
+  },
+  "PartsBrowser": {
+    "filtersTitle": "Filtres",
+    "categoryLabel": "Catégorie",
+    "categoryPlaceholder": "Sélectionner une catégorie",
+    "allCategories": "Toutes les catégories",
+    "makeLabel": "Marque",
+    "makePlaceholder": "Sélectionner une marque",
+    "allMakes": "Toutes les marques",
+    "priceLabel": "Prix jusqu'à : {price}",
+    "priceAny": "Quelconque",
+    "conditionLabel": "État",
+    "conditionAll": "Tous",
+    "conditionNew": "Neuf",
+    "conditionUsed": "Occasion",
+    "locationLabel": "Lieu",
+    "locationPlaceholder": "Entrez une ville",
+    "resetButton": "Réinitialiser les filtres",
+    "browseTitle": "Parcourir toutes les pièces",
+    "noResults": "Aucune pièce ne correspond à vos critères."
   }
 }

@@ -20,8 +20,8 @@ export function PartsPageClient() {
   const [parts, setParts] = useState<Part[]>([]);
   const [loading, setLoading] = useState(true);
   const searchParams = useSearchParams();
-  const t = useTranslations('Home');
   const tCat = useTranslations('Categories');
+  const tBrowser = useTranslations('PartsBrowser');
 
   const [category, setCategory] = useState(searchParams.get('category') || 'all');
   const [make, setMake] = useState('all');
@@ -77,14 +77,14 @@ export function PartsPageClient() {
       <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
         <aside className="md:col-span-1">
           <div className="sticky top-20">
-            <h2 className="text-2xl font-headline font-bold mb-4">Filters</h2>
+            <h2 className="text-2xl font-headline font-bold mb-4">{tBrowser('filtersTitle')}</h2>
             <div className="space-y-6">
                 <div>
-                    <Label>Category</Label>
+                    <Label>{tBrowser('categoryLabel')}</Label>
                     <Select value={category} onValueChange={setCategory}>
-                        <SelectTrigger><SelectValue placeholder="Select Category" /></SelectTrigger>
+                        <SelectTrigger><SelectValue placeholder={tBrowser('categoryPlaceholder')} /></SelectTrigger>
                         <SelectContent>
-                            <SelectItem value="all">All Categories</SelectItem>
+                            <SelectItem value="all">{tBrowser('allCategories')}</SelectItem>
                             {categories.map(cat => (
                                 <SelectItem key={cat.name} value={cat.name}>{tCat(cat.name as any)}</SelectItem>
                             ))}
@@ -92,11 +92,11 @@ export function PartsPageClient() {
                     </Select>
                 </div>
                 <div>
-                    <Label>Make</Label>
+                    <Label>{tBrowser('makeLabel')}</Label>
                     <Select value={make} onValueChange={setMake}>
-                        <SelectTrigger><SelectValue placeholder="Select Make" /></SelectTrigger>
+                        <SelectTrigger><SelectValue placeholder={tBrowser('makePlaceholder')} /></SelectTrigger>
                         <SelectContent>
-                            <SelectItem value="all">All Makes</SelectItem>
+                            <SelectItem value="all">{tBrowser('allMakes')}</SelectItem>
                             {makes.map(m => (
                                 <SelectItem key={m} value={m}>{m}</SelectItem>
                             ))}
@@ -104,7 +104,7 @@ export function PartsPageClient() {
                     </Select>
                 </div>
                  <div>
-                    <Label>Price up to: {priceRange[0] < 50000 ? `${priceRange[0]} DZD` : 'Any'}</Label>
+                    <Label>{tBrowser('priceLabel', { price: priceRange[0] < 50000 ? `${priceRange[0]} DZD` : tBrowser('priceAny') })}</Label>
                     <Slider
                         defaultValue={[50000]}
                         max={50000}
@@ -113,23 +113,23 @@ export function PartsPageClient() {
                     />
                 </div>
                 <div>
-                    <Label>Condition</Label>
+                    <Label>{tBrowser('conditionLabel')}</Label>
                     <RadioGroup value={condition} onValueChange={setCondition} className="flex space-x-4 pt-2">
-                        <div className="flex items-center space-x-2"><RadioGroupItem value="all" id="all" /><Label htmlFor="all" className="font-normal">All</Label></div>
-                        <div className="flex items-center space-x-2"><RadioGroupItem value="new" id="new" /><Label htmlFor="new" className="font-normal">New</Label></div>
-                        <div className="flex items-center space-x-2"><RadioGroupItem value="used" id="used" /><Label htmlFor="used" className="font-normal">Used</Label></div>
+                        <div className="flex items-center space-x-2"><RadioGroupItem value="all" id="all" /><Label htmlFor="all" className="font-normal">{tBrowser('conditionAll')}</Label></div>
+                        <div className="flex items-center space-x-2"><RadioGroupItem value="new" id="new" /><Label htmlFor="new" className="font-normal">{tBrowser('conditionNew')}</Label></div>
+                        <div className="flex items-center space-x-2"><RadioGroupItem value="used" id="used" /><Label htmlFor="used" className="font-normal">{tBrowser('conditionUsed')}</Label></div>
                     </RadioGroup>
                 </div>
                  <div>
-                    <Label>Location</Label>
-                    <Input placeholder="Enter a city" value={location} onChange={(e) => setLocation(e.target.value)} />
+                    <Label>{tBrowser('locationLabel')}</Label>
+                    <Input placeholder={tBrowser('locationPlaceholder')} value={location} onChange={(e) => setLocation(e.target.value)} />
                 </div>
-                 <Button onClick={handleResetFilters} variant="outline" className="w-full">Reset Filters</Button>
+                 <Button onClick={handleResetFilters} variant="outline" className="w-full">{tBrowser('resetButton')}</Button>
             </div>
           </div>
         </aside>
         <main className="md:col-span-3">
-          <h1 className="text-3xl font-headline font-bold mb-8">Browse All Parts</h1>
+          <h1 className="text-3xl font-headline font-bold mb-8">{tBrowser('browseTitle')}</h1>
           {loading ? (
              <div className="flex justify-center items-center h-64">
                 <Loader2 className="h-8 w-8 animate-spin text-primary" />
@@ -142,7 +142,7 @@ export function PartsPageClient() {
             </div>
           ) : (
             <div className="text-center py-16">
-              <p className="text-xl text-muted-foreground">No parts found matching your criteria.</p>
+              <p className="text-xl text-muted-foreground">{tBrowser('noResults')}</p>
             </div>
           )}
         </main>
