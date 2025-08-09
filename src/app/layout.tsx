@@ -13,7 +13,6 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    // The lang and dir attributes are handled by the `[locale]/layout.tsx`
     <html>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
