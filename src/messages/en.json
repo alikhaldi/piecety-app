@@ -1,0 +1,135 @@
+{
+  "SiteHeader": {
+    "buyParts": "Buy Parts",
+    "sellParts": "Sell Parts",
+    "about": "About",
+    "contact": "Contact",
+    "toggleMenu": "Toggle menu",
+    "login": "Login",
+    "sellPart": "Sell a Part"
+  },
+  "SiteFooter": {
+    "tagline": "The right part, at the right time in Algeria.",
+    "newsletterPlaceholder": "Your email address",
+    "newsletterButton": "Subscribe",
+    "quickLinks": "Quick Links",
+    "aboutUs": "About Us",
+    "sellOnPiecety": "Sell on Piecety",
+    "privacyPolicy": "Privacy Policy",
+    "termsAndConditions": "Terms & Conditions",
+    "followUs": "Follow Us",
+    "copyright": "© 2024 Piecety. All Rights Reserved."
+  },
+  "LanguageSwitcher": {
+    "changeLanguage": "Change language",
+    "french": "French",
+    "english": "English",
+    "arabic": "Arabic"
+  },
+  "Home": {
+    "heroAlt": "Car engine close-up",
+    "heroTitle": "Find the Right Part, Right Now",
+    "heroSubtitle": "The largest marketplace for new and used auto parts in Algeria. Search thousands of listings to find exactly what you need.",
+    "searchPlaceholder": "Search for a part, a brand, a reference...",
+    "searchButton": "Search",
+    "howItWorksTitle": "How It Works?",
+    "howItWorksSubtitle": "Finding the perfect part is as easy as 1-2-3. We connect you with sellers across Algeria.",
+    "step1Title": "1. Search for your part",
+    "step1Description": "Use our powerful search engine to find the exact part you need.",
+    "step2Title": "2. Specify your vehicle",
+    "step2Description": "Filter results by make, model, and year for perfect compatibility.",
+    "step3Title": "3. Get the best price",
+    "step3Description": "Compare offers from different sellers to find the best deal.",
+    "browseByCategory": "Browse by Category",
+    "seeAll": "See All",
+    "featuredParts": "Featured Parts"
+  },
+  "Categories": {
+    "Freinage": "Braking",
+    "Suspension": "Suspension",
+    "Moteur": "Engine",
+    "Carrosserie": "Bodywork",
+    "Électricité": "Electricity",
+    "Pneus et Jantes": "Tires & Rims"
+  },
+  "PartCard": {
+    "view": "View"
+  },
+  "PartDetail": {
+    "brand": "Brand",
+    "model": "Model",
+    "year": "Year",
+    "inStock": "{count} in stock",
+    "outOfStock": "Out of Stock",
+    "contactSeller": "Contact Seller",
+    "sellerInfo": "Seller Information",
+    "reviews": "({count} reviews)",
+    "viewSellerProfile": "View Seller Profile",
+    "securePayment": "Secure Payment",
+    "securePaymentDesc": "Pay with confidence on our platform.",
+    "fastDelivery": "Fast Delivery",
+    "fastDeliveryDesc": "Receive your parts quickly anywhere.",
+    "yourName": "Your Name",
+    "yourEmail": "Your Email",
+    "yourMessage": "Your Message",
+    "messagePlaceholder": "Hello, I am interested in your part '{partName}'...",
+    "sendMessage": "Send Message",
+    "similarParts": "Similar Parts"
+  },
+  "AiSuggestion": {
+    "title": "AI Compatibility Assistant",
+    "description": "Not sure if this part is the right one? Let our AI help you.",
+    "getSuggestionsPrompt": "Find compatible alternative parts for your {carMake} {carModel} {carYear}.",
+    "getSuggestionsButton": "Get AI Suggestions",
+    "error": "An error occurred while fetching suggestions.",
+    "suggestedPartsTitle": "Suggested Parts:",
+    "regenerateButton": "Regenerate",
+    "noSuggestions": "No compatible parts found."
+  },
+  "Login": {
+    "welcome": "Welcome back!",
+    "signInToContinue": "Sign in to continue to Piecety",
+    "orContinueWith": "OR CONTINUE WITH",
+    "emailOrPhone": "Email or Phone Number",
+    "emailPlaceholder": "you@example.com",
+    "password": "Password",
+    "forgotPassword": "Forgot password?",
+    "signIn": "Sign In",
+    "noAccount": "Don't have an account?",
+    "signUp": "Sign up"
+  },
+  "Sell": {
+    "title": "Sell a Part on Piecety",
+    "partNameLabel": "Part Name",
+    "partNamePlaceholder": "e.g., Brembo Front Brake Pads",
+    "partNameDescription": "Be specific. Include the brand and type of part.",
+    "descriptionLabel": "Description",
+    "descriptionPlaceholder": "Describe the condition of the part, its features, and any other relevant information...",
+    "priceLabel": "Price (DZD)",
+    "stockLabel": "Quantity in Stock",
+    "makeLabel": "Make",
+    "modelLabel": "Model",
+    "yearLabel": "Year",
+    "categoryLabel": "Category",
+    "selectPlaceholder": "Select...",
+    "photosLabel": "Photos",
+    "uploadFile": "Upload a file",
+    "dragAndDrop": "or drag and drop",
+    "fileTypes": "PNG, JPG, GIF up to 10MB",
+    "submitButton": "List my Part",
+    "toast": {
+      "title": "Part Listed!",
+      "description": "Your part has been successfully listed for sale."
+    },
+    "validation": {
+      "partNameMin": "Part name must be at least 5 characters.",
+      "descriptionMin": "Description must be at least 20 characters.",
+      "pricePositive": "Price must be a positive number.",
+      "stockMin": "Stock must be at least 1.",
+      "makeRequired": "Please select a make.",
+      "modelRequired": "Please select a model.",
+      "yearRequired": "Please select a year.",
+      "categoryRequired": "Please select a category."
+    }
+  }
+}

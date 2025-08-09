@@ -1,17 +1,20 @@
 "use client";
 
-import Link from "next/link";
-import { Car, Menu, Wrench } from "lucide-react";
+import Link from "next-intl/link";
+import { Menu, Wrench } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { LanguageSwitcher } from "./language-switcher";
+import { useTranslations } from "next-intl";
 
 export function SiteHeader() {
+  const t = useTranslations('SiteHeader');
+
   const navLinks = [
-    { href: "#", label: "Acheter des pièces" },
-    { href: "/sell", label: "Vendre des pièces" },
-    { href: "#", label: "À propos" },
-    { href: "#", label: "Contact" },
+    { href: "/#", label: t('buyParts') },
+    { href: "/sell", label: t('sellParts') },
+    { href: "/#about", label: t('about') },
+    { href: "/#contact", label: t('contact') },
   ];
 
   return (
@@ -40,10 +43,10 @@ export function SiteHeader() {
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon">
                 <Menu className="h-5 w-5" />
-                <span className="sr-only">Toggle Menu</span>
+                <span className="sr-only">{t('toggleMenu')}</span>
               </Button>
             </SheetTrigger>
-            <SheetContent side="left">
+            <SheetContent side="left" className="rtl:side-right">
               <Link href="/" className="flex items-center space-x-2 mb-6">
                 <Wrench className="h-6 w-6 text-primary" />
                 <span className="font-bold font-headline">Piecety</span>
@@ -63,19 +66,21 @@ export function SiteHeader() {
           </Sheet>
         </div>
         
-        <Link href="/" className="flex items-center space-x-2 md:hidden mx-auto">
-            <Wrench className="h-6 w-6 text-primary" />
-            <span className="font-bold font-headline">Piecety</span>
-        </Link>
+        <div className="flex items-center md:hidden flex-grow justify-center">
+            <Link href="/" className="flex items-center space-x-2">
+                <Wrench className="h-6 w-6 text-primary" />
+                <span className="font-bold font-headline">Piecety</span>
+            </Link>
+        </div>
 
 
         <div className="flex flex-1 items-center justify-end space-x-2">
           <LanguageSwitcher />
           <Button variant="ghost" asChild>
-            <Link href="/login">Connexion</Link>
+            <Link href="/login">{t('login')}</Link>
           </Button>
           <Button asChild variant="accent" className="font-bold hidden sm:inline-flex">
-            <Link href="/sell">Vendre une pièce</Link>
+            <Link href="/sell">{t('sellPart')}</Link>
           </Button>
         </div>
       </div>

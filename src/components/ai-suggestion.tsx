@@ -5,6 +5,7 @@ import { Sparkles, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { suggestCompatibleParts, type SuggestCompatiblePartsOutput } from '@/ai/flows/suggest-compatible-parts';
+import { useTranslations } from 'next-intl';
 
 interface AiSuggestionProps {
   partName: string;
@@ -14,6 +15,7 @@ interface AiSuggestionProps {
 }
 
 export default function AiSuggestion({ partName, carMake, carModel, carYear }: AiSuggestionProps) {
+  const t = useTranslations('AiSuggestion');
   const [loading, setLoading] = useState(false);
   const [suggestions, setSuggestions] = useState<SuggestCompatiblePartsOutput | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -32,7 +34,7 @@ export default function AiSuggestion({ partName, carMake, carModel, carYear }: A
       setSuggestions(result);
     } catch (e) {
       console.error(e);
-      setError("Une erreur est survenue lors de la recherche de suggestions. Veuillez réessayer.");
+      setError(t('error'));
     } finally {
       setLoading(false);
     }
@@ -44,9 +46,9 @@ export default function AiSuggestion({ partName, carMake, carModel, carYear }: A
         <div className="flex items-center gap-3">
             <Sparkles className="h-8 w-8 text-primary" />
             <div>
-                <CardTitle className="font-headline text-2xl">Suggestions de l'IA</CardTitle>
+                <CardTitle className="font-headline text-2xl">{t('title')}</CardTitle>
                 <CardDescription>
-                Vous n'êtes pas sûr que cette pièce soit la bonne ? Laissez notre IA vous aider.
+                {t('description')}
                 </CardDescription>
             </div>
         </div>
@@ -54,14 +56,14 @@ export default function AiSuggestion({ partName, carMake, carModel, carYear }: A
       <CardContent>
         {!suggestions && (
           <div className="flex flex-col items-center text-center">
-            <p className="mb-4 text-muted-foreground">Cliquez sur le bouton ci-dessous pour trouver des pièces alternatives ou compatibles pour votre {carMake} {carModel} {carYear}.</p>
+            <p className="mb-4 text-muted-foreground">{t('getSuggestionsPrompt', { carMake, carModel, carYear })}</p>
             <Button onClick={handleGetSuggestions} disabled={loading} variant="outline" className="bg-background">
               {loading ? (
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
               ) : (
                 <Sparkles className="mr-2 h-4 w-4" />
               )}
-              Obtenir des suggestions
+              {t('getSuggestionsButton')}
             </Button>
           </div>
         )}
@@ -81,12 +83,12 @@ export default function AiSuggestion({ partName, carMake, carModel, carYear }: A
         
         {suggestions && suggestions.suggestedParts.length > 0 && (
           <div className="mt-4 space-y-4">
-            <h4 className="font-semibold font-headline">Pièces compatibles suggérées :</h4>
-            <ul className="list-disc list-inside space-y-3 pl-2">
+            <h4 className="font-semibold font-headline">{t('suggestedPartsTitle')}</h4>
+            <ul className="list-disc list-inside space-y-3 pl-2 rtl:pr-2 rtl:pl-0">
               {suggestions.suggestedParts.map((part, index) => (
                 <li key={index}>
                   <strong className="text-primary">{part.partName}</strong>
-                  <p className="text-sm text-muted-foreground pl-4">{part.compatibilityNotes}</p>
+                  <p className="text-sm text-muted-foreground pl-4 rtl:pr-4 rtl:pl-0">{part.compatibilityNotes}</p>
                 </li>
               ))}
             </ul>
@@ -96,12 +98,12 @@ export default function AiSuggestion({ partName, carMake, carModel, carYear }: A
               ) : (
                 <Sparkles className="mr-2 h-4 w-4" />
               )}
-              Générer à nouveau
+              {t('regenerateButton')}
             </Button>
           </div>
         )}
          {suggestions && suggestions.suggestedParts.length === 0 && (
-          <p className="mt-4 text-muted-foreground">L'IA n'a trouvé aucune alternative directe. La pièce actuelle semble être le meilleur choix.</p>
+          <p className="mt-4 text-muted-foreground">{t('noSuggestions')}</p>
         )}
       </CardContent>
     </Card>
