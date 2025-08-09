@@ -1,3 +1,4 @@
+
 {
   "SiteHeader": {
     "buyParts": "Acheter des pièces",
@@ -147,7 +148,12 @@
     "conditionNew": "Neuf",
     "conditionUsed": "Occasion",
     "locationLabel": "Lieu",
-    "locationPlaceholder": "Entrez une ville",
+    "stateLabel": "Wilaya",
+    "cityLabel": "Commune",
+    "statePlaceholder": "Sélectionner une wilaya",
+    "cityPlaceholder": "Sélectionner une commune",
+    "allStates": "Toutes les wilayas",
+    "allCities": "Toutes les communes",
     "resetButton": "Réinitialiser les filtres",
     "browseTitle": "Parcourir toutes les pièces",
     "noResults": "Aucune pièce ne correspond à vos critères."

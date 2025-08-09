@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from 'react';
@@ -8,8 +9,8 @@ import { PartCard } from '@/components/part-card';
 import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { categories, makes } from '@/lib/data';
+import { algeria_states, citiesByState } from '@/lib/locations';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Slider } from '@/components/ui/slider';
 import { Label } from '@/components/ui/label';
@@ -27,7 +28,8 @@ export function PartsPageClient() {
   const [make, setMake] = useState('all');
   const [priceRange, setPriceRange] = useState<[number]>([50000]);
   const [condition, setCondition] = useState('all');
-  const [location, setLocation] = useState('');
+  const [state, setState] = useState('all');
+  const [city, setCity] = useState('all');
 
   useEffect(() => {
     const fetchParts = async () => {
@@ -47,8 +49,11 @@ export function PartsPageClient() {
         if (condition !== 'all') {
             partsQuery = query(partsQuery, where("condition", "==", condition));
         }
-        if (location) {
-            partsQuery = query(partsQuery, where("location", ">=", location), where("location", "<=", location + '\uf8ff'));
+        if (state !== 'all') {
+            partsQuery = query(partsQuery, where("state", "==", state));
+        }
+        if (city !== 'all') {
+            partsQuery = query(partsQuery, where("city", "==", city));
         }
 
         const querySnapshot = await getDocs(partsQuery);
@@ -62,15 +67,21 @@ export function PartsPageClient() {
     };
 
     fetchParts();
-  }, [category, make, priceRange, condition, location]);
+  }, [category, make, priceRange, condition, state, city]);
   
   const handleResetFilters = () => {
     setCategory('all');
     setMake('all');
     setPriceRange([50000]);
     setCondition('all');
-    setLocation('');
+    setState('all');
+    setCity('all');
   };
+
+  const handleStateChange = (newState: string) => {
+    setState(newState);
+    setCity('all');
+  }
 
   return (
     <div className="container mx-auto px-4 md:px-6 py-12">
@@ -120,9 +131,26 @@ export function PartsPageClient() {
                         <div className="flex items-center space-x-2"><RadioGroupItem value="used" id="used" /><Label htmlFor="used" className="font-normal">{tBrowser('conditionUsed')}</Label></div>
                     </RadioGroup>
                 </div>
-                 <div>
+                 <div className="space-y-2">
                     <Label>{tBrowser('locationLabel')}</Label>
-                    <Input placeholder={tBrowser('locationPlaceholder')} value={location} onChange={(e) => setLocation(e.target.value)} />
+                     <Select value={state} onValueChange={handleStateChange}>
+                        <SelectTrigger><SelectValue placeholder={tBrowser('statePlaceholder')} /></SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="all">{tBrowser('allStates')}</SelectItem>
+                            {algeria_states.map(s => (
+                                <SelectItem key={s.id} value={s.name}>{s.name}</SelectItem>
+                            ))}
+                        </SelectContent>
+                    </Select>
+                    <Select value={city} onValueChange={setCity} disabled={state === 'all'}>
+                        <SelectTrigger><SelectValue placeholder={tBrowser('cityPlaceholder')} /></SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="all">{tBrowser('allCities')}</SelectItem>
+                            {citiesByState[state]?.map(c => (
+                                <SelectItem key={c} value={c}>{c}</SelectItem>
+                            ))}
+                        </SelectContent>
+                    </Select>
                 </div>
                  <Button onClick={handleResetFilters} variant="outline" className="w-full">{tBrowser('resetButton')}</Button>
             </div>

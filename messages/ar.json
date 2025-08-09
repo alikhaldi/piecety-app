@@ -1,3 +1,4 @@
+
 {
   "SiteHeader": {
     "buyParts": "شراء قطع غيار",
@@ -147,7 +148,12 @@
     "conditionNew": "جديد",
     "conditionUsed": "مستعمل",
     "locationLabel": "الموقع",
-    "locationPlaceholder": "أدخل مدينة",
+    "stateLabel": "الولاية",
+    "cityLabel": "المدينة",
+    "statePlaceholder": "اختر ولاية",
+    "cityPlaceholder": "اختر مدينة",
+    "allStates": "كل الولايات",
+    "allCities": "كل المدن",
     "resetButton": "إعادة تعيين الفلاتر",
     "browseTitle": "تصفح جميع القطع",
     "noResults": "لم يتم العثور على قطع تطابق معاييرك."

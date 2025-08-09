@@ -1,3 +1,4 @@
+
 {
   "SiteHeader": {
     "buyParts": "Buy Parts",
@@ -147,7 +148,12 @@
     "conditionNew": "New",
     "conditionUsed": "Used",
     "locationLabel": "Location",
-    "locationPlaceholder": "Enter a city",
+    "stateLabel": "State",
+    "cityLabel": "City",
+    "statePlaceholder": "Select State",
+    "cityPlaceholder": "Select City",
+    "allStates": "All States",
+    "allCities": "All Cities",
     "resetButton": "Reset Filters",
     "browseTitle": "Browse All Parts",
     "noResults": "No parts found matching your criteria."

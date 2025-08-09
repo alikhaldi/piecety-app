@@ -1,3 +1,4 @@
+
 export interface Part {
   id: string;
   name: string;
@@ -17,5 +18,7 @@ export interface Part {
   dataAiHint: string;
   condition: 'new' | 'used';
   location: string;
+  state: string;
+  city: string;
   createdAt: any;
 }

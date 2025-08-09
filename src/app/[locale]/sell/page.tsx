@@ -1,3 +1,4 @@
+
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -24,6 +25,7 @@ import {
 } from "@/components/ui/select";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { makes, modelsByMake, years, categories } from "@/lib/data";
+import { algeria_states, citiesByState } from "@/lib/locations";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { UploadCloud, X } from "lucide-react";
@@ -42,7 +44,9 @@ export function generateStaticParams() {
 export default function SellPage() {
   const t = useTranslations('Sell');
   const tCat = useTranslations('Categories');
+  const tBrowser = useTranslations('PartsBrowser');
   const [selectedMake, setSelectedMake] = useState<string>("");
+  const [selectedState, setSelectedState] = useState<string>("");
   const [imageFiles, setImageFiles] = useState<File[]>([]);
   const [imagePreviews, setImagePreviews] = useState<string[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -59,7 +63,8 @@ export default function SellPage() {
     year: z.string({ required_error: t('validation.yearRequired') }),
     category: z.string({ required_error: t('validation.categoryRequired') }),
     condition: z.enum(['new', 'used'], { required_error: "Please select a condition."}),
-    location: z.string().min(2, { message: "Location is required."}),
+    state: z.string({ required_error: "Please select a state."}),
+    city: z.string({ required_error: "Please select a city."}),
   });
 
 
@@ -70,7 +75,6 @@ export default function SellPage() {
       description: "",
       stock: 1,
       condition: "new",
-      location: "",
     },
   });
 
@@ -127,8 +131,13 @@ export default function SellPage() {
             })
         );
 
+        const { state, city, ...restOfValues } = values;
+        
         await addDoc(collection(db, "parts"), {
-            ...values,
+            ...restOfValues,
+            location: `${city}, ${state}`, // Combine for display and simple search
+            state: state,
+            city: city,
             imageUrls,
             imageUrl: imageUrls[0], // for thumbnail
             sellerId: auth.currentUser.uid,
@@ -231,51 +240,80 @@ export default function SellPage() {
                 />
               </div>
 
+              <FormField
+                control={form.control}
+                name="condition"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{tBrowser('conditionLabel')}</FormLabel>
+                    <FormControl>
+                      <RadioGroup
+                        onValueChange={field.onChange}
+                        defaultValue={field.value}
+                        className="flex space-x-4"
+                      >
+                        <FormItem className="flex items-center space-x-2">
+                          <FormControl>
+                            <RadioGroupItem value="new" id="new" />
+                          </FormControl>
+                          <FormLabel htmlFor="new" className="font-normal">{tBrowser('conditionNew')}</FormLabel>
+                        </FormItem>
+                        <FormItem className="flex items-center space-x-2">
+                          <FormControl>
+                            <RadioGroupItem value="used" id="used" />
+                          </FormControl>
+                          <FormLabel htmlFor="used" className="font-normal">{tBrowser('conditionUsed')}</FormLabel>
+                        </FormItem>
+                      </RadioGroup>
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                 <FormField
+                <FormField
                   control={form.control}
-                  name="condition"
+                  name="state"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Condition</FormLabel>
-                      <FormControl>
-                        <RadioGroup
-                          onValueChange={field.onChange}
-                          defaultValue={field.value}
-                          className="flex space-x-4"
-                        >
-                          <FormItem className="flex items-center space-x-2">
-                            <FormControl>
-                              <RadioGroupItem value="new" id="new" />
-                            </FormControl>
-                            <FormLabel htmlFor="new" className="font-normal">New</FormLabel>
-                          </FormItem>
-                          <FormItem className="flex items-center space-x-2">
-                            <FormControl>
-                              <RadioGroupItem value="used" id="used" />
-                            </FormControl>
-                            <FormLabel htmlFor="used" className="font-normal">Used</FormLabel>
-                          </FormItem>
-                        </RadioGroup>
-                      </FormControl>
+                      <FormLabel>{tBrowser('stateLabel')}</FormLabel>
+                      <Select onValueChange={(value) => {
+                        field.onChange(value);
+                        setSelectedState(value);
+                        form.setValue("city", "");
+                      }} defaultValue={field.value}>
+                        <FormControl>
+                          <SelectTrigger><SelectValue placeholder={t('selectPlaceholder')} /></SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          {algeria_states.map(state => <SelectItem key={state.id} value={state.name}>{state.name}</SelectItem>)}
+                        </SelectContent>
+                      </Select>
                       <FormMessage />
                     </FormItem>
                   )}
                 />
                 <FormField
                   control={form.control}
-                  name="location"
+                  name="city"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Location</FormLabel>
-                      <FormControl>
-                        <Input placeholder="e.g., Algiers, Oran" {...field} />
-                      </FormControl>
+                      <FormLabel>{tBrowser('cityLabel')}</FormLabel>
+                      <Select onValueChange={field.onChange} value={field.value} disabled={!selectedState}>
+                        <FormControl>
+                          <SelectTrigger><SelectValue placeholder={t('selectPlaceholder')} /></SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          {citiesByState[selectedState]?.map(city => <SelectItem key={city} value={city}>{city}</SelectItem>)}
+                        </SelectContent>
+                      </Select>
                       <FormMessage />
                     </FormItem>
                   )}
                 />
               </div>
+
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                 <FormField
