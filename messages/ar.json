@@ -1,0 +1,135 @@
+{
+  "SiteHeader": {
+    "buyParts": "شراء قطع غيار",
+    "sellParts": "بيع قطع غيار",
+    "about": "حول",
+    "contact": "اتصل بنا",
+    "toggleMenu": "تبديل القائمة",
+    "login": "تسجيل الدخول",
+    "sellPart": "بيع قطعة"
+  },
+  "SiteFooter": {
+    "tagline": "القطعة المناسبة، في الوقت المناسب في الجزائر.",
+    "newsletterPlaceholder": "عنوان بريدك الإلكتروني",
+    "newsletterButton": "اشتراك",
+    "quickLinks": "روابط سريعة",
+    "aboutUs": "من نحن",
+    "sellOnPiecety": "البيع على Piecety",
+    "privacyPolicy": "سياسة الخصوصية",
+    "termsAndConditions": "الأحكام والشروط",
+    "followUs": "تابعنا",
+    "copyright": "© 2024 Piecety. جميع الحقوق محفوظة."
+  },
+  "LanguageSwitcher": {
+    "changeLanguage": "تغيير اللغة",
+    "french": "الفرنسية",
+    "english": "الإنجليزية",
+    "arabic": "العربية"
+  },
+  "Home": {
+    "heroAlt": "لقطة مقربة لمحرك سيارة",
+    "heroTitle": "جد القطعة المناسبة، في الوقت المناسب",
+    "heroSubtitle": "أكبر سوق لقطع غيار السيارات الجديدة والمستعملة في الجزائر. تصفح آلاف الإعلانات لتجد ما تحتاجه بالضبط.",
+    "searchPlaceholder": "ابحث عن قطعة، علامة تجارية، مرجع...",
+    "searchButton": "بحث",
+    "howItWorksTitle": "كيف يعمل؟",
+    "howItWorksSubtitle": "العثور على القطعة المثالية أمر سهل مثل 1-2-3. نوصلك بالبائعين في جميع أنحاء الجزائر.",
+    "step1Title": "1. ابحث عن قطعتك",
+    "step1Description": "استخدم محرك البحث القوي الخاص بنا للعثور على القطعة التي تحتاجها بالضبط.",
+    "step2Title": "2. حدد سيارتك",
+    "step2Description": "قم بتصفية النتائج حسب الشركة المصنعة والطراز والسنة للتوافق التام.",
+    "step3Title": "3. احصل على أفضل سعر",
+    "step3Description": "قارن العروض من مختلف البائعين للعثور على أفضل صفقة.",
+    "browseByCategory": "تصفح حسب الفئة",
+    "seeAll": "عرض الكل",
+    "featuredParts": "القطع المميزة"
+  },
+  "Categories": {
+    "Freinage": "نظام الفرامل",
+    "Suspension": "نظام التعليق",
+    "Moteur": "المحرك",
+    "Carrosserie": "الهيكل",
+    "Électricité": "الكهرباء",
+    "Pneus et Jantes": "الإطارات والجنوط"
+  },
+  "PartCard": {
+    "view": "عرض"
+  },
+  "PartDetail": {
+    "brand": "العلامة التجارية",
+    "model": "الطراز",
+    "year": "السنة",
+    "inStock": "{count} متوفرة في المخزون",
+    "outOfStock": "غير متوفر",
+    "contactSeller": "اتصل بالبائع",
+    "sellerInfo": "معلومات البائع",
+    "reviews": "({count} تقييمات)",
+    "viewSellerProfile": "عرض ملف البائع",
+    "securePayment": "دفع آمن",
+    "securePaymentDesc": "ادفع بثقة على منصتنا.",
+    "fastDelivery": "توصيل سريع",
+    "fastDeliveryDesc": "استلم قطعك بسرعة في أي مكان.",
+    "yourName": "اسمك",
+    "yourEmail": "بريدك الإلكتروني",
+    "yourMessage": "رسالتك",
+    "messagePlaceholder": "مرحباً، أنا مهتم بقطعتكم '{partName}'...",
+    "sendMessage": "إرسال الرسالة",
+    "similarParts": "قطع مشابهة"
+  },
+  "AiSuggestion": {
+    "title": "مساعد التوافق بالذكاء الاصطناعي",
+    "description": "لست متأكدًا مما إذا كانت هذه القطعة هي الصحيحة؟ دع الذكاء الاصطناعي يساعدك.",
+    "getSuggestionsPrompt": "ابحث عن قطع غيار بديلة متوافقة لسيارتك {carMake} {carModel} {carYear}.",
+    "getSuggestionsButton": "احصل على اقتراحات الذكاء الاصطناعي",
+    "error": "حدث خطأ أثناء جلب الاقتراحات.",
+    "suggestedPartsTitle": "القطع المقترحة:",
+    "regenerateButton": "إعادة الإنشاء",
+    "noSuggestions": "لم يتم العثور على قطع غيار متوافقة."
+  },
+  "Login": {
+    "welcome": "مرحبا بعودتك!",
+    "signInToContinue": "سجل الدخول للمتابعة إلى Piecety",
+    "orContinueWith": "أو المتابعة باستخدام",
+    "emailOrPhone": "البريد الإلكتروني أو رقم الهاتف",
+    "emailPlaceholder": "you@example.com",
+    "password": "كلمة المرور",
+    "forgotPassword": "هل نسيت كلمة المرور؟",
+    "signIn": "تسجيل الدخول",
+    "noAccount": "ليس لديك حساب؟",
+    "signUp": "اشتراك"
+  },
+  "Sell": {
+    "title": "بيع قطعة على Piecety",
+    "partNameLabel": "اسم القطعة",
+    "partNamePlaceholder": "مثال: أقراص فرامل أمامية بريمبو",
+    "partNameDescription": "كن محددًا. قم بتضمين العلامة التجارية ونوع القطعة.",
+    "descriptionLabel": "الوصف",
+    "descriptionPlaceholder": "صف حالة القطعة وميزاتها وأي معلومات أخرى ذات صلة...",
+    "priceLabel": "السعر (دينار جزائري)",
+    "stockLabel": "الكمية في المخزون",
+    "makeLabel": "العلامة التجارية",
+    "modelLabel": "الطراز",
+    "yearLabel": "السنة",
+    "categoryLabel": "الفئة",
+    "selectPlaceholder": "اختر...",
+    "photosLabel": "الصور",
+    "uploadFile": "تحميل ملف",
+    "dragAndDrop": "أو اسحب وأفلت",
+    "fileTypes": "PNG, JPG, GIF حتى 10 ميجابايت",
+    "submitButton": "عرض قطعتي للبيع",
+    "toast": {
+      "title": "تم عرض القطعة للبيع!",
+      "description": "تم عرض قطعتك للبيع بنجاح."
+    },
+    "validation": {
+      "partNameMin": "يجب أن يكون اسم القطعة 5 أحرف على الأقل.",
+      "descriptionMin": "يجب أن يكون الوصف 20 حرفًا على الأقل.",
+      "pricePositive": "يجب أن يكون السعر رقمًا موجبًا.",
+      "stockMin": "يجب أن يكون المخزون 1 على الأقل.",
+      "makeRequired": "يرجى تحديد علامة تجارية.",
+      "modelRequired": "يرجى تحديد طراز.",
+      "yearRequired": "يرجى تحديد سنة.",
+      "categoryRequired": "يرجى تحديد فئة."
+    }
+  }
+}

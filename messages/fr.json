@@ -1,0 +1,135 @@
+{
+  "SiteHeader": {
+    "buyParts": "Acheter des pièces",
+    "sellParts": "Vendre des pièces",
+    "about": "À propos",
+    "contact": "Contact",
+    "toggleMenu": "Basculer le menu",
+    "login": "Connexion",
+    "sellPart": "Vendre une pièce"
+  },
+  "SiteFooter": {
+    "tagline": "La bonne pièce, au bon moment en Algérie.",
+    "newsletterPlaceholder": "Votre adresse e-mail",
+    "newsletterButton": "S'inscrire",
+    "quickLinks": "Liens rapides",
+    "aboutUs": "À propos de nous",
+    "sellOnPiecety": "Vendre sur Piecety",
+    "privacyPolicy": "Politique de confidentialité",
+    "termsAndConditions": "Termes et conditions",
+    "followUs": "Suivez-nous",
+    "copyright": "© 2024 Piecety. Tous droits réservés."
+  },
+  "LanguageSwitcher": {
+    "changeLanguage": "Changer de langue",
+    "french": "Français",
+    "english": "Anglais",
+    "arabic": "Arabe"
+  },
+  "Home": {
+    "heroAlt": "Gros plan sur un moteur de voiture",
+    "heroTitle": "Trouvez la bonne pièce, au bon moment",
+    "heroSubtitle": "Le plus grand marché de pièces auto neuves et d'occasion en Algérie. Parcourez des milliers d'annonces pour trouver exactement ce qu'il vous faut.",
+    "searchPlaceholder": "Recherchez une pièce, une marque, une référence...",
+    "searchButton": "Rechercher",
+    "howItWorksTitle": "Comment ça marche ?",
+    "howItWorksSubtitle": "Trouver la pièce parfaite est aussi simple que 1-2-3. Nous vous mettons en relation avec des vendeurs dans toute l'Algérie.",
+    "step1Title": "1. Cherchez votre pièce",
+    "step1Description": "Utilisez notre puissant moteur de recherche pour trouver la pièce exacte dont vous avez besoin.",
+    "step2Title": "2. Précisez votre véhicule",
+    "step2Description": "Filtrez les résultats par marque, modèle et année pour une compatibilité parfaite.",
+    "step3Title": "3. Obtenez le meilleur prix",
+    "step3Description": "Comparez les offres de différents vendeurs pour trouver la meilleure affaire.",
+    "browseByCategory": "Parcourir par catégorie",
+    "seeAll": "Voir tout",
+    "featuredParts": "Pièces à la une"
+  },
+  "Categories": {
+    "Freinage": "Freinage",
+    "Suspension": "Suspension",
+    "Moteur": "Moteur",
+    "Carrosserie": "Carrosserie",
+    "Électricité": "Électricité",
+    "Pneus et Jantes": "Pneus et Jantes"
+  },
+  "PartCard": {
+    "view": "Voir"
+  },
+  "PartDetail": {
+    "brand": "Marque",
+    "model": "Modèle",
+    "year": "Année",
+    "inStock": "{count} en stock",
+    "outOfStock": "En rupture de stock",
+    "contactSeller": "Contacter le vendeur",
+    "sellerInfo": "Informations sur le vendeur",
+    "reviews": "({count} avis)",
+    "viewSellerProfile": "Voir le profil du vendeur",
+    "securePayment": "Paiement sécurisé",
+    "securePaymentDesc": "Payez en toute confiance sur notre plateforme.",
+    "fastDelivery": "Livraison rapide",
+    "fastDeliveryDesc": "Recevez vos pièces rapidement partout.",
+    "yourName": "Votre Nom",
+    "yourEmail": "Votre Email",
+    "yourMessage": "Votre Message",
+    "messagePlaceholder": "Bonjour, je suis intéressé(e) par votre pièce '{partName}'...",
+    "sendMessage": "Envoyer le message",
+    "similarParts": "Pièces similaires"
+  },
+  "AiSuggestion": {
+    "title": "Assistant de compatibilité IA",
+    "description": "Vous n'êtes pas sûr que cette pièce soit la bonne ? Laissez notre IA vous aider.",
+    "getSuggestionsPrompt": "Trouvez des pièces alternatives compatibles pour votre {carMake} {carModel} {carYear}.",
+    "getSuggestionsButton": "Obtenir des suggestions IA",
+    "error": "Une erreur est survenue lors de la récupération des suggestions.",
+    "suggestedPartsTitle": "Pièces suggérées :",
+    "regenerateButton": "Régénérer",
+    "noSuggestions": "Aucune pièce compatible trouvée."
+  },
+  "Login": {
+    "welcome": "Content de vous revoir !",
+    "signInToContinue": "Connectez-vous pour continuer vers Piecety",
+    "orContinueWith": "OU CONTINUER AVEC",
+    "emailOrPhone": "Email ou Numéro de téléphone",
+    "emailPlaceholder": "vous@exemple.com",
+    "password": "Mot de passe",
+    "forgotPassword": "Mot de passe oublié ?",
+    "signIn": "Se connecter",
+    "noAccount": "Vous n'avez pas de compte ?",
+    "signUp": "S'inscrire"
+  },
+  "Sell": {
+    "title": "Vendre une pièce sur Piecety",
+    "partNameLabel": "Nom de la pièce",
+    "partNamePlaceholder": "ex: Plaquettes de frein avant Brembo",
+    "partNameDescription": "Soyez précis. Incluez la marque et le type de pièce.",
+    "descriptionLabel": "Description",
+    "descriptionPlaceholder": "Décrivez l'état de la pièce, ses caractéristiques, et toute autre information pertinente...",
+    "priceLabel": "Prix (DZD)",
+    "stockLabel": "Quantité en stock",
+    "makeLabel": "Marque",
+    "modelLabel": "Modèle",
+    "yearLabel": "Année",
+    "categoryLabel": "Catégorie",
+    "selectPlaceholder": "Sélectionner...",
+    "photosLabel": "Photos",
+    "uploadFile": "Télécharger un fichier",
+    "dragAndDrop": "ou glisser-déposer",
+    "fileTypes": "PNG, JPG, GIF jusqu'à 10Mo",
+    "submitButton": "Mettre en vente ma pièce",
+    "toast": {
+      "title": "Pièce mise en vente !",
+      "description": "Votre pièce a été mise en vente avec succès."
+    },
+    "validation": {
+      "partNameMin": "Le nom de la pièce doit faire au moins 5 caractères.",
+      "descriptionMin": "La description doit faire au moins 20 caractères.",
+      "pricePositive": "Le prix doit être un nombre positif.",
+      "stockMin": "Le stock doit être d'au moins 1.",
+      "makeRequired": "Veuillez sélectionner une marque.",
+      "modelRequired": "Veuillez sélectionner un modèle.",
+      "yearRequired": "Veuillez sélectionner une année.",
+      "categoryRequired": "Veuillez sélectionner une catégorie."
+    }
+  }
+}
