@@ -2,9 +2,17 @@ import createMiddleware from 'next-intl/middleware';
  
 export default createMiddleware({
   locales: ['en', 'fr', 'ar'],
-  defaultLocale: 'fr'
+  defaultLocale: 'fr',
+  pathnames: {
+    '/': '/',
+    '/sell': {
+      en: '/sell',
+      fr: '/vendre',
+      ar: '/بيع'
+    }
+  }
 });
  
 export const config = {
-  matcher: ['/', '/(ar|en|fr)/:path*']
+  matcher: ['/((?!api|_next|_vercel|.*\\..*).*)']
 };

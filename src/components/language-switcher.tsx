@@ -1,7 +1,7 @@
 "use client";
 
 import { useLocale, useTranslations } from 'next-intl';
-import { usePathname, useRouter } from 'next-intl/client';
+import { usePathname, useRouter } from "next/navigation";
 import { Globe } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -11,12 +11,14 @@ import {
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
 } from '@/components/ui/dropdown-menu';
+import { useTransition } from 'react';
 
 export function LanguageSwitcher() {
   const t = useTranslations('LanguageSwitcher');
   const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
+  const [isPending, startTransition] = useTransition();
 
   const languages = [
     { value: 'fr', label: t('french') },
@@ -25,13 +27,15 @@ export function LanguageSwitcher() {
   ];
 
   const handleLanguageChange = (newLocale: string) => {
-    router.push(pathname, { locale: newLocale });
+    startTransition(() => {
+      router.replace(`/${newLocale}${pathname}`);
+    });
   };
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon">
+        <Button variant="ghost" size="icon" disabled={isPending}>
           <Globe className="h-[1.2rem] w-[1.2rem]" />
           <span className="sr-only">{t('changeLanguage')}</span>
         </Button>
