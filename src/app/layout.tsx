@@ -5,8 +5,8 @@ import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
 
 export const metadata: Metadata = {
-  title: 'AutoConnect',
-  description: 'Find the right part, right now.',
+  title: 'Piecety',
+  description: 'Trouvez la bonne pièce, au bon moment en Algérie.',
 };
 
 export default function RootLayout({

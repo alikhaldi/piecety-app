@@ -10,6 +10,7 @@ import AiSuggestion from '@/components/ai-suggestion';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import { Badge } from '@/components/ui/badge';
 
 export default function PartDetailPage({ params }: { params: { id: string } }) {
   const part = parts.find((p) => p.id === params.id);
@@ -45,7 +46,7 @@ export default function PartDetailPage({ params }: { params: { id: string } }) {
                       <span>Modèle: <span className="font-semibold text-foreground">{part.model}</span></span>
                       <span>Année: <span className="font-semibold text-foreground">{part.year}</span></span>
                     </div>
-                    <p className="text-4xl font-bold font-headline text-primary mt-4">{part.price.toFixed(2)} €</p>
+                    <p className="text-4xl font-bold font-headline text-primary mt-4">{part.price.toFixed(2)} DZD</p>
                     <Badge className={`mt-2 w-fit ${part.stock > 0 ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`}>
                       {part.stock > 0 ? `En stock (${part.stock} disponibles)` : 'En rupture de stock'}
                     </Badge>

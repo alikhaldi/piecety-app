@@ -24,7 +24,7 @@ export default function Home() {
             La bonne pièce, au bon moment.
           </h1>
           <p className="mt-4 text-lg md:text-xl text-primary-foreground/90 max-w-3xl">
-            Trouvez des milliers de pièces détachées automobiles de vendeurs fiables à travers le pays.
+            Trouvez des milliers de pièces détachées automobiles de vendeurs fiables à travers l'Algérie.
           </p>
           <div className="mt-8 w-full max-w-2xl relative">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
@@ -44,7 +44,7 @@ export default function Home() {
           <div className="text-center">
             <h2 className="text-3xl font-headline font-bold tracking-tight">Comment ça marche ?</h2>
             <p className="mt-2 text-lg text-muted-foreground max-w-2xl mx-auto">
-              Acheter des pièces sur AutoConnect est simple, rapide et sécurisé.
+              Acheter des pièces sur Piecety est simple, rapide et sécurisé.
             </p>
           </div>
           <div className="mt-12 grid gap-8 md:grid-cols-3">

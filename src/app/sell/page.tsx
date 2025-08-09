@@ -109,7 +109,7 @@ export default function SellPage() {
                   name="price"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Prix (€)</FormLabel>
+                      <FormLabel>Prix (DZD)</FormLabel>
                       <FormControl>
                         <Input type="number" step="0.01" {...field} />
                       </FormControl>

@@ -20,7 +20,7 @@ export function SiteHeader() {
         <div className="mr-4 hidden md:flex">
           <Link href="/" className="mr-6 flex items-center space-x-2">
             <Wrench className="h-6 w-6 text-primary" />
-            <span className="hidden font-bold sm:inline-block font-headline">AutoConnect</span>
+            <span className="hidden font-bold sm:inline-block font-headline">Piecety</span>
           </Link>
           <nav className="flex items-center gap-6 text-sm">
             {navLinks.map((link) => (
@@ -46,7 +46,7 @@ export function SiteHeader() {
             <SheetContent side="left">
               <Link href="/" className="flex items-center space-x-2 mb-6">
                 <Wrench className="h-6 w-6 text-primary" />
-                <span className="font-bold font-headline">AutoConnect</span>
+                <span className="font-bold font-headline">Piecety</span>
               </Link>
               <nav className="flex flex-col gap-4">
                 {navLinks.map((link) => (
@@ -65,7 +65,7 @@ export function SiteHeader() {
         
         <Link href="/" className="flex items-center space-x-2 md:hidden mx-auto">
             <Wrench className="h-6 w-6 text-primary" />
-            <span className="font-bold font-headline">AutoConnect</span>
+            <span className="font-bold font-headline">Piecety</span>
         </Link>
 
 

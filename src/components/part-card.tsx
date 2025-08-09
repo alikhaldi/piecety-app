@@ -42,7 +42,7 @@ export function PartCard({ part }: PartCardProps) {
         </div>
       </CardContent>
       <CardFooter className="p-4 pt-0 flex justify-between items-center">
-        <p className="text-2xl font-bold font-headline text-primary">{part.price.toFixed(2)} €</p>
+        <p className="text-2xl font-bold font-headline text-primary">{part.price.toFixed(2)} DZD</p>
         <Button asChild>
           <Link href={`/part/${part.id}`}>Voir</Link>
         </Button>

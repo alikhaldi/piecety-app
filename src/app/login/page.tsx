@@ -15,7 +15,7 @@ export default function LoginPage() {
       <Card className="w-full max-w-md shadow-2xl">
         <CardHeader className="text-center">
           <Wrench className="mx-auto h-10 w-10 text-primary" />
-          <CardTitle className="text-3xl font-headline mt-4">Bienvenue sur AutoConnect</CardTitle>
+          <CardTitle className="text-3xl font-headline mt-4">Bienvenue sur Piecety</CardTitle>
           <CardDescription>Connectez-vous pour commencer</CardDescription>
         </CardHeader>
         <CardContent>

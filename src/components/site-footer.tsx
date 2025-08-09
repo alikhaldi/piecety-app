@@ -12,7 +12,7 @@ export function SiteFooter() {
             <Link href="/" className="inline-flex items-center">
               <Wrench className="h-8 w-8 text-primary" />
               <span className="ml-2 text-2xl font-bold tracking-wide font-headline">
-                AutoConnect
+                Piecety
               </span>
             </Link>
             <div className="mt-6 lg:max-w-sm">
@@ -29,7 +29,7 @@ export function SiteFooter() {
             <p className="font-semibold tracking-wide text-foreground font-headline">Liens rapides</p>
             <ul className="mt-2 space-y-2">
               <li><Link href="#" className="text-muted-foreground hover:text-primary transition-colors">À propos de nous</Link></li>
-              <li><Link href="/sell" className="text-muted-foreground hover:text-primary transition-colors">Vendre sur AutoConnect</Link></li>
+              <li><Link href="/sell" className="text-muted-foreground hover:text-primary transition-colors">Vendre sur Piecety</Link></li>
               <li><Link href="#" className="text-muted-foreground hover:text-primary transition-colors">Politique de confidentialité</Link></li>
               <li><Link href="#" className="text-muted-foreground hover:text-primary transition-colors">Termes et conditions</Link></li>
             </ul>
@@ -45,7 +45,7 @@ export function SiteFooter() {
         </div>
         <div className="flex flex-col-reverse justify-between pt-5 pb-10 border-t lg:flex-row">
           <p className="text-sm text-muted-foreground">
-            © 2024 AutoConnect. Tous droits réservés.
+            © 2024 Piecety. Tous droits réservés.
           </p>
         </div>
       </div>
